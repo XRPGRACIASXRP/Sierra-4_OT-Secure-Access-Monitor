@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Runtime data (do NOT commit)
+logs/*.jsonl
+alerts/*.jsonl
+reports/*.html
+
+# Secrets / environment
+*.env
+config/*.secret.*
+
+# OS
+.DS_Store
+Thumbs.db
+*.log

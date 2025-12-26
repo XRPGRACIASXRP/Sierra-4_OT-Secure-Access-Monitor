@@ -1,0 +1,34 @@
+# Sierra-4 OT Secure Access Monitor Policy
+
+monitoring:
+  enabled: true
+  timezone: "Europe/London"
+
+allowed_users:
+  - "OT_Admin"
+  - "Vendor_Maintenance"
+  - "SCADA_Engineer"
+
+allowed_hosts:
+  - "OT-JUMP-01"
+  - "OT-JUMP-02"
+
+allowed_hours:
+  start: "07:00"
+  end: "18:00"
+
+rules:
+  alert_on:
+    - after_hours_access
+    - failed_login_burst
+    - unknown_user
+    - unknown_host
+
+thresholds:
+  failed_logins:
+    count: 5
+    window_minutes: 10
+
+logging:
+  level: "INFO"
+  format: "jsonl"
